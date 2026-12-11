@@ -24,6 +24,30 @@
           "value": "这一恒等式把 Hanna 三角阵的每个条目表示为加权投票递推的值乘以所在行的对角项，并把这一表示与矩阵平方递推联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first ballot row the first-column rule fixes the diagonal entry to one. The higher diagonal recurrence starts with row two. Both final parameters may be zero.",
+        "correspondence": {
+          "conclusion": "For every pair of natural parameters, the specified matrix entry equals its row’s diagonal value times the matching diagonal ballot value.",
+          "correspondence": "Lower triangularity makes the shifted square a finite sum. The ballot row variable is renamed while its indices and the parameter are preserved.",
+          "definitions": "The matrix has two zero-based natural indices. The ballot table has a row, column and natural parameter, with a positive first column.",
+          "hypotheses": "There are three matrix rules and three ballot rules. Each rule is quantified over its exact natural index range.",
+          "reviewer": "site-review-hUHShTyv93YfE_JgJtDVeHO2ARih3oOtoYv-SGSy56w",
+          "scope": "The target covers Kurkov’s entire equality for the natural-valued source tables. Its first-column specialization is obtained by taking the second parameter to be zero.",
+          "source_statement": "OEIS A107667 revision twenty-five states Hanna’s left-shift matrix definition in Name and gives Kurkov’s June 2, 2026 conjecture in Formula."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic and a finite closed-interval sum. It assumes the source recurrences alone. The fixed Trureturing result is a later proof credited separately from the source.",
+        "domains": "Both functions take natural indices and have natural values. Matrix rows and columns start at zero. The ballot constraints are on positive columns at most their row, for every natural parameter.",
+        "evidence": {
+          "audit_sha256": "8080d4e17b6794ccedf5878f66ba31d4f1dad6ec04332bc505ba1f3db197341b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9152a54ef5d6fc6b68688c995539b9e526a38645fa4a5f65c48e047b8830c417"
+        },
+        "nonvacuity": "For the matrix, set the upper triangle and diagonal first, then assign lower entries in increasing row-minus-column gap. For the ballot table, assign values in increasing row-plus-column for each parameter, choosing zero outside the constrained region.",
+        "preparer": "site-publication-14aaf148bcf21670ce34593435d094f5d02c3cf0",
+        "reviewer": "site-review-hUHShTyv93YfE_JgJtDVeHO2ARih3oOtoYv-SGSy56w",
+        "source_sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1",
+        "target_digest": "f6dcec48a9686c224aab94f062bf951fffa5a030c4fc40cfefd2c72f5819fba4"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "14aaf148bcf21670ce34593435d094f5d02c3cf0",
         "sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6dcec48a9686c224aab94f062bf951fffa5a030c4fc40cfefd2c72f5819fba4"
     }
   }
