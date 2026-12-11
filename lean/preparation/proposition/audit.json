@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Matrix indexing starts at zero. The first constrained ballot row and column are both one. The ballot parameter may be zero.",
+      "clause": "table-domains",
+      "conclusion": "The constrained tables are the two objects in the target equality, with the matrix on the left and the ballot value on the right.",
+      "definitions": "The cartesian domains in the manuscript are written as curried functions in Lean. Naturals include zero.",
+      "dependencies": "The function spaces and index domains are those of Mathlib’s natural numbers and use no upstream theorem as an assumption.",
+      "hypotheses": "Each arbitrary pair of tables is subject to the two groups of defining recurrences stated immediately after the binders.",
+      "nonvacuity": "The matrix is constructible by increasing the row-minus-column gap, and the ballot table by increasing row plus column for each parameter.",
+      "quantifiers": "The outer binders range over every natural-valued two-index function and every natural-valued three-index function.",
+      "scope_and_credit": "The matrix comes from Hanna’s Name field and the three-index ballot table from Kurkov’s June 2026 Formula entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero is zero at every positive column. Its entry at column zero is specified by the diagonal rule.",
+      "clause": "matrix-upper-triangle",
+      "conclusion": "The entry vanishes above the diagonal, providing the zero values needed to interpret the array as a matrix.",
+      "definitions": "Extending the triangular array by zero above its diagonal supplies the first part of the total matrix function.",
+      "dependencies": "Hanna’s lower-triangular convention and definition give this rule, independently of the weighted ballot table.",
+      "hypotheses": "The antecedent compares the row to the column in that order. Equality and strictly lower positions have their own rules.",
+      "nonvacuity": "Setting upper entries to zero fixes them before the diagonal and lower entries are assigned by the remaining rules.",
+      "quantifiers": "The rule applies to every pair of natural indices whose row index is smaller than its column index.",
+      "scope_and_credit": "This is part of the matrix defined in Hanna’s A107667 Name field and provides the matrix in Kurkov’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal begins at row zero with entry one, as shown in the OEIS triangle example.",
+      "clause": "matrix-diagonal",
+      "conclusion": "The diagonal rule fixes the matrix factor that appears on the right of the conjectured equality.",
+      "definitions": "Hanna’s diagonal matrix has successive diagonal entries starting at one, so the diagonal entry in row a is a plus one.",
+      "dependencies": "The diagonal follows from Hanna’s Name field and the triangular support of ordinary matrix multiplication.",
+      "hypotheses": "With lower triangularity, the matrix-square entry one column to the right of the diagonal is zero.",
+      "nonvacuity": "The prescribed diagonal values are natural and are available before the recurrence for gaps of positive size.",
+      "quantifiers": "The formula is required for every natural row index, with that same index used as the column.",
+      "scope_and_credit": "The diagonal is part of Hanna’s source definition. Kurkov uses the diagonal value in the factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One below the diagonal the sum has the single index equal to the row, so the endpoints are included even when they coincide.",
+      "clause": "matrix-left-shift",
+      "conclusion": "The matrix entry equals the finite sum of the same products in the manuscript, including both endpoint indices.",
+      "definitions": "The shifted square contributes its entry in the same row and the next column. Lower triangularity restricts the product to the inclusive range.",
+      "dependencies": "The OEIS Name field specifies the left shift, and its Haskell listing uses the same finite bounds. Lean uses Mathlib’s finite closed interval.",
+      "hypotheses": "For a column strictly smaller than the row, the diagonal summand contributes zero and both factors lie on or below their diagonals.",
+      "nonvacuity": "Both factors have strictly smaller row-minus-column gap than the entry being defined. The lower entries can therefore be assigned recursively.",
+      "quantifiers": "The equality applies to all natural rows and columns strictly below the diagonal. The sum index takes every natural number between the displayed endpoints.",
+      "scope_and_credit": "The nonlinear recurrence belongs to Hanna’s matrix definition and is the matrix assumption for Kurkov’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one has just the first-column entry in the constrained region. Its diagonal value is therefore one.",
+      "clause": "ballot-first-column",
+      "conclusion": "The equality in this hypothesis provides the starting values from which the other ballot entries are defined.",
+      "definitions": "The first constrained column of the three-argument table is column one, with value one throughout.",
+      "dependencies": "The first-column clause comes directly from Kurkov’s Formula entry and uses no property of the two-argument matrix.",
+      "hypotheses": "The row is at least one. This rule needs no additional inequality on the row or on the parameter.",
+      "nonvacuity": "This gives a natural base value for recursion, and the other two cases only use columns greater than one on their left sides.",
+      "quantifiers": "The rule fixes the first column at every positive natural row, uniformly for every natural ballot parameter.",
+      "scope_and_credit": "Mikhail Kurkov’s source formula gives the base rule for the ballot table used throughout the full identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interior rule first applies at row three and column two. Neither the first column nor the diagonal uses this rule.",
+      "clause": "ballot-interior",
+      "conclusion": "The Lean equality has the same two summands and multiplies the left-neighbor entry by the same row-dependent weight.",
+      "definitions": "The sum adds the entry directly above to the entry immediately to the left weighted by the current row plus the parameter.",
+      "dependencies": "This is Kurkov’s recurrence with the source row named r. Natural subtraction is exact on the indices to which it is applied.",
+      "hypotheses": "The column is strictly greater than one and smaller than the row. Subtracting one from either index remains in the constrained triangle.",
+      "nonvacuity": "The two inputs have smaller row-plus-column than the entry being defined, so the interior recurrence can be evaluated.",
+      "quantifiers": "All natural rows, columns and parameters are quantified, and the rule is restricted by the two strict inequalities on the column.",
+      "scope_and_credit": "The weighted interior rule is explicitly stated in Kurkov’s June 2 Formula entry for the three-argument table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row two the entry immediately to the left has value one. The first row is covered by the first-column clause.",
+      "clause": "ballot-diagonal",
+      "conclusion": "This gives each higher diagonal value of the ballot table of the kind used on the right of the target identity.",
+      "definitions": "The entry immediately to the left of the diagonal is multiplied by the sum of the current row and the fixed parameter.",
+      "dependencies": "Kurkov’s Formula entry gives the diagonal multiplier, and the first-column rule supplies the initial diagonal value.",
+      "hypotheses": "The row is at least two so the preceding column lies in the positive-column region of the defining rules.",
+      "nonvacuity": "The left input has smaller row-plus-column and is already defined. The diagonal rule and the first-column rule have disjoint cases.",
+      "quantifiers": "The diagonal recurrence applies with matching row and column for each natural row at least two and each natural parameter.",
+      "scope_and_credit": "This is the diagonal of Kurkov’s three-argument table used in the full two-parameter conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row and column one the base rule gives one for every parameter. Choosing any values off the constrained triangle preserves every rule.",
+      "clause": "ballot-boundary",
+      "conclusion": "The conclusion only evaluates the ballot table at a positive diagonal index, so it uses only constrained values.",
+      "definitions": "The three Lean cases describe the same triangular part of the ballot table within a total function on three natural inputs.",
+      "dependencies": "The domain convention follows from the source’s one-based column and the positive predecessor required by the diagonal recurrence.",
+      "hypotheses": "The first column, strict interior and higher diagonal provide the respective recurrence cases, with no assumption on entries outside that region.",
+      "nonvacuity": "The triangle can be filled by the given recurrences in increasing row-plus-column, with zero as one choice outside it.",
+      "quantifiers": "For each natural parameter, the constrained pairs are exactly the natural rows and columns with row at least column at least one.",
+      "scope_and_credit": "This makes explicit the index convention in Kurkov’s Formula entry. The earlier Formula entry describes a separate conjugating matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At first parameter zero this reduces to the matrix diagonal and the ballot base value. At second parameter zero it gives the first-column specialization.",
+      "clause": "full-identity",
+      "conclusion": "The entry equals the product of its row’s diagonal value and the specified diagonal ballot value with the second parameter unchanged.",
+      "definitions": "The matrix entry is at row given by the sum of the two parameters and column given by the second parameter. The ballot row and column are one more than the first parameter.",
+      "dependencies": "The conclusion uses natural addition and multiplication and does not require diagonalization, generating functions, or the upstream proof as a hypothesis.",
+      "hypotheses": "The matrix and ballot tables satisfy exactly the preceding recurrence clauses. No positivity condition is added to the two final parameters.",
+      "nonvacuity": "Both sets of recurrence hypotheses admit natural-valued tables by the decreasing-index constructions, and all readouts are in their constrained domains.",
+      "quantifiers": "After the two recurrence hypotheses, the claim holds for every pair of natural parameters, including zero in either position.",
+      "scope_and_credit": "Kurkov signed the complete two-parameter equality in the Formula field. The fixed Trureturing result proves that equality in the affirmative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9152a54ef5d6fc6b68688c995539b9e526a38645fa4a5f65c48e047b8830c417",
+  "repository": "lean4human/L4H-20261211-194602-0AFE-KurkovA107667WeightedBallot",
+  "reviewer_operation": "site-review-hUHShTyv93YfE_JgJtDVeHO2ARih3oOtoYv-SGSy56w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Name field of OEIS A107667 revision twenty-five is fully represented by lower triangularity, the diagonal starting at one, and the finite equation for the shifted matrix square. The signed Formula entry gives the ballot first column, the weighted interior recurrence, the higher diagonal recurrence, and the target equality for both natural parameters. The source Name, Formula, OEIS offset, and example rows fix the index conventions. The earlier conjugation and generating function entries are separately stated formulas. The first-column identity follows by specializing the full equality. Every defining condition and the full equality are preserved.",
+  "source_digest": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1",
+  "target_id": "proposition"
+}
