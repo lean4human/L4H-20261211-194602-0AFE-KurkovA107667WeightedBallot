@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-194602-0AFE-KurkovA107667WeightedBallot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T\\colon\\mathbb N^2\\to\\mathbb N$ be Hanna’s lower triangular matrix, with row and column indices starting at zero. The diagonal and the left shift of the matrix square give the following entrywise rules.\n\n$$\n\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}\n$$\n\nLet $P\\colon\\mathbb N^3\\to\\mathbb N$ be Kurkov’s table. For each $m\\in\\mathbb N$ it satisfies the following rules.\n\n$$\n\\begin{aligned}\nP(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).\n\\end{aligned}\n$$\n\nProve that for every $n,m\\in\\mathbb N$ the identity holds.\n\n$$\nT(n+m,m)=(n+m+1)P(n+1,n+1,m).\n$$",
+          "title": "Kurkov’s weighted ballot conjecture for OEIS A107667",
+          "value": "The identity expresses each entry of Hanna’s triangle as the diagonal entry of its row times a value from a weighted ballot recurrence. It connects that expression to the matrix square recurrence."
+        },
+        "zh": {
+          "statement": "设 $T\\colon\\mathbb N^2\\to\\mathbb N$ 为 Hanna 的下三角矩阵，行列下标从零开始。对角项与矩阵平方逐行左移给出以下逐项规则。\n\n$$\n\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}\n$$\n\n设 $P\\colon\\mathbb N^3\\to\\mathbb N$ 为 Kurkov 定义的表。对每个 $m\\in\\mathbb N$，该表满足以下规则。\n\n$$\n\\begin{aligned}\nP(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).\n\\end{aligned}\n$$\n\n证明对所有 $n,m\\in\\mathbb N$，下列恒等式成立。\n\n$$\nT(n+m,m)=(n+m+1)P(n+1,n+1,m).\n$$",
+          "title": "OEIS A107667 中 Kurkov 的加权投票猜想",
+          "value": "这一恒等式把 Hanna 三角阵的每个条目表示为加权投票递推的值乘以所在行的对角项，并把这一表示与矩阵平方递推联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A107667, revision twenty-five, Name field and the Formula entry dated June 2, 2026.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the identity. Paul D. Hanna authored the OEIS sequence entry and defined the matrix. Trureturing proved the full identity in Lean.",
+        "revision": "14aaf148bcf21670ce34593435d094f5d02c3cf0",
+        "sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1"
+      },
+      "state": "preparing",
+      "target_digest": "f6dcec48a9686c224aab94f062bf951fffa5a030c4fc40cfefd2c72f5819fba4"
+    }
+  }
 }
