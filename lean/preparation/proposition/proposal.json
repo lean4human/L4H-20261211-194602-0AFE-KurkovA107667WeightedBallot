@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T\\colon\\mathbb N^2\\to\\mathbb N$ be Hanna’s lower triangular matrix, with row and column indices starting at zero. The diagonal and the left shift of the matrix square give the following entrywise rules.\n\n$$\n\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}\n$$\n\nLet $P\\colon\\mathbb N^3\\to\\mathbb N$ be Kurkov’s table. For each $m\\in\\mathbb N$ it satisfies the following rules.",
+      "id": "table-domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (T : ℕ → ℕ → ℕ) (P : ℕ → ℕ → ℕ → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\",
+      "id": "matrix-upper-triangle",
+      "lean_fragment": "  ∀ (T : ℕ → ℕ → ℕ) (P : ℕ → ℕ → ℕ → ℕ),\n    ((∀ (a b : ℕ), a < b → T a b = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).",
+      "id": "matrix-diagonal",
+      "lean_fragment": "    ((∀ (a b : ℕ), a < b → T a b = 0) ∧\n      (∀ (a : ℕ), T a a = a + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}",
+      "id": "matrix-left-shift",
+      "lean_fragment": "      (∀ (a b : ℕ), b < a →\n        T a b = Finset.sum (Finset.Icc (b + 1) a) (fun j => T a j * T j (b + 1)))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nP(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\",
+      "id": "ballot-first-column",
+      "lean_fragment": "        T a b = Finset.sum (Finset.Icc (b + 1) a) (fun j => T a j * T j (b + 1)))) →\n    ((∀ (r m : ℕ), 1 ≤ r → P r 1 m = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).",
+      "id": "ballot-interior",
+      "lean_fragment": "      (∀ (r k m : ℕ), 1 < k → k < r →\n        P r k m = P (r - 1) k m + (r + m) * P r (k - 1) m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).\n\\end{aligned}",
+      "id": "ballot-diagonal",
+      "lean_fragment": "      (∀ (r m : ℕ), 2 ≤ r →\n        P r r m = (r + m) * P r (r - 1) m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include zero. The recurrence for $P$ constrains only the range $r\\ge k\\ge 1$. In particular, $P(1,1,m)=1$ comes from the first-column rule. The conjecture uses the three-argument table from Kurkov’s Formula entry. The two-argument conjugating matrix appears in an earlier Formula entry.",
+      "id": "ballot-boundary",
+      "lean_fragment": "    ((∀ (r m : ℕ), 1 ≤ r → P r 1 m = 1) ∧\n      (∀ (r k m : ℕ), 1 < k → k < r →\n        P r k m = P (r - 1) k m + (r + m) * P r (k - 1) m) ∧\n      (∀ (r m : ℕ), 2 ≤ r →\n        P r r m = (r + m) * P r (r - 1) m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n,m\\in\\mathbb N$ the identity holds.\n\n$$\nT(n+m,m)=(n+m+1)P(n+1,n+1,m).\n$$",
+      "id": "full-identity",
+      "lean_fragment": "    ∀ (n m : ℕ), T (n + m) m = (n + m + 1) * P (n + 1) (n + 1) m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14aaf148bcf21670ce34593435d094f5d02c3cf0",
+  "reading": {
+    "en": {
+      "contribution": "The conjectured identity expresses each entry on or below the diagonal as the diagonal entry in its row times a diagonal value of a weighted ballot table. The ballot parameter is the column and the ballot row is one more than the difference between the matrix row and column.",
+      "credit": "Mikhail Kurkov proposed the conjecture on June 2, 2026 in Paul D. Hanna’s OEIS entry A107667. Hanna authored the sequence entry and its matrix definition. Trureturing later proved the full identity in Lean.",
+      "motivation": "Hanna defines the triangle through its diagonal and the left shift of its matrix square. Kurkov asks whether a weighted ballot recurrence gives every entry of the triangle.",
+      "statement": "Let $T\\colon\\mathbb N^2\\to\\mathbb N$ be Hanna’s lower triangular matrix, with row and column indices starting at zero. The diagonal and the left shift of the matrix square give the following entrywise rules.\n\n$$\n\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}\n$$\n\nLet $P\\colon\\mathbb N^3\\to\\mathbb N$ be Kurkov’s table. For each $m\\in\\mathbb N$ it satisfies the following rules.\n\n$$\n\\begin{aligned}\nP(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).\n\\end{aligned}\n$$\n\nProve that for every $n,m\\in\\mathbb N$ the identity holds.\n\n$$\nT(n+m,m)=(n+m+1)P(n+1,n+1,m).\n$$",
+      "title": "Kurkov’s weighted ballot conjecture for OEIS A107667"
+    },
+    "zh": {
+      "contribution": "猜想把对角线上及其下方的每个条目写成所在行的对角项与加权投票表的对角值之积。投票表的参数取矩阵列下标，投票表的行号取矩阵行列下标之差加一。",
+      "credit": "Mikhail Kurkov 于 2026 年 6 月 2 日在 Paul D. Hanna 所著的 OEIS 条目 A107667 中提出猜想，Hanna 给出了矩阵定义。Trureturing 随后在 Lean 中证明了完整恒等式。",
+      "motivation": "Hanna 用对角项和矩阵平方逐行左移定义一个三角阵。Kurkov 询问能否用加权投票递推表示三角阵的每个条目。",
+      "statement": "设 $T\\colon\\mathbb N^2\\to\\mathbb N$ 为 Hanna 的下三角矩阵，行列下标从零开始。对角项与矩阵平方逐行左移给出以下逐项规则。\n\n$$\n\\begin{aligned}\nT(a,b)&=0 &&(a<b),\\\\\nT(a,a)&=a+1,\\\\\nT(a,b)&=\\sum_{j=b+1}^{a}T(a,j)\\,T(j,b+1) &&(b<a).\n\\end{aligned}\n$$\n\n设 $P\\colon\\mathbb N^3\\to\\mathbb N$ 为 Kurkov 定义的表。对每个 $m\\in\\mathbb N$，该表满足以下规则。\n\n$$\n\\begin{aligned}\nP(r,1,m)&=1 &&(r\\ge 1),\\\\\nP(r,k,m)&=P(r-1,k,m)+(r+m)P(r,k-1,m) &&(1<k<r),\\\\\nP(r,r,m)&=(r+m)P(r,r-1,m) &&(r\\ge 2).\n\\end{aligned}\n$$\n\n证明对所有 $n,m\\in\\mathbb N$，下列恒等式成立。\n\n$$\nT(n+m,m)=(n+m+1)P(n+1,n+1,m).\n$$",
+      "title": "OEIS A107667 中 Kurkov 的加权投票猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194602-0AFE-KurkovA107667WeightedBallot",
+  "review_scope": {
+    "boundary_cases": "At the first ballot row the first-column rule fixes the diagonal entry to one. The higher diagonal recurrence starts with row two. Both final parameters may be zero.",
+    "correspondence": {
+      "conclusion": "For every pair of natural parameters, the specified matrix entry equals its row’s diagonal value times the matching diagonal ballot value.",
+      "correspondence": "Lower triangularity makes the shifted square a finite sum. The ballot row variable is renamed while its indices and the parameter are preserved.",
+      "definitions": "The matrix has two zero-based natural indices. The ballot table has a row, column and natural parameter, with a positive first column.",
+      "hypotheses": "There are three matrix rules and three ballot rules. Each rule is quantified over its exact natural index range.",
+      "reviewer": "site-review-hUHShTyv93YfE_JgJtDVeHO2ARih3oOtoYv-SGSy56w",
+      "scope": "The target covers Kurkov’s entire equality for the natural-valued source tables. Its first-column specialization is obtained by taking the second parameter to be zero.",
+      "source_statement": "OEIS A107667 revision twenty-five states Hanna’s left-shift matrix definition in Name and gives Kurkov’s June 2, 2026 conjecture in Formula."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic and a finite closed-interval sum. It assumes the source recurrences alone. The fixed Trureturing result is a later proof credited separately from the source.",
+    "domains": "Both functions take natural indices and have natural values. Matrix rows and columns start at zero. The ballot constraints are on positive columns at most their row, for every natural parameter.",
+    "nonvacuity": "For the matrix, set the upper triangle and diagonal first, then assign lower entries in increasing row-minus-column gap. For the ballot table, assign values in increasing row-plus-column for each parameter, choosing zero outside the constrained region.",
+    "preparer": "site-publication-14aaf148bcf21670ce34593435d094f5d02c3cf0",
+    "reviewer": "site-review-hUHShTyv93YfE_JgJtDVeHO2ARih3oOtoYv-SGSy56w",
+    "source_sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1",
+    "target_digest": "f6dcec48a9686c224aab94f062bf951fffa5a030c4fc40cfefd2c72f5819fba4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A107667, revision twenty-five, Name field and the Formula entry dated June 2, 2026.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the identity. Paul D. Hanna authored the OEIS sequence entry and defined the matrix. Trureturing proved the full identity in Lean.",
+    "revision": "14aaf148bcf21670ce34593435d094f5d02c3cf0",
+    "sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1"
+  },
+  "source_digest": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1",
+  "sources": {
+    "README.md": {
+      "sha256": "1093eff985890dfe0120de65f8f7d05875b6570fce7f27f104fb0ecd6b7f8fb1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (T : ℕ → ℕ → ℕ) (P : ℕ → ℕ → ℕ → ℕ),\n    ((∀ (a b : ℕ), a < b → T a b = 0) ∧\n      (∀ (a : ℕ), T a a = a + 1) ∧\n      (∀ (a b : ℕ), b < a →\n        T a b = Finset.sum (Finset.Icc (b + 1) a) (fun j => T a j * T j (b + 1)))) →\n    ((∀ (r m : ℕ), 1 ≤ r → P r 1 m = 1) ∧\n      (∀ (r k m : ℕ), 1 < k → k < r →\n        P r k m = P (r - 1) k m + (r + m) * P r (k - 1) m) ∧\n      (∀ (r m : ℕ), 2 ≤ r →\n        P r r m = (r + m) * P r (r - 1) m)) →\n    ∀ (n m : ℕ), T (n + m) m = (n + m + 1) * P (n + 1) (n + 1) m\n",
+    "state": "preparing",
+    "target_digest": "f6dcec48a9686c224aab94f062bf951fffa5a030c4fc40cfefd2c72f5819fba4"
+  },
+  "target_id": "proposition"
+}
